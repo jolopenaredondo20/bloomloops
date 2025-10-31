@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloomLoops | Floral Bouquet Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-light: #fff0f5;
+            --pink: #ffc0cb;
+            --pink-medium: #ff85a2;
+            --pink-dark: #ff6b9d;
+            --pink-darker: #e6517d;
+            --white: #ffffff;
+            --off-white: #fdfdfd;
+            --gray: #888888;
+            --dark-gray: #555555;
+            --black: #333333;
+            --transition: all 0.3s ease;
+            --shadow: 0 5px 20px rgba(230, 81, 125, 0.25);
+            --radius: 18px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--white) 100%);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(230, 81, 125, 0.25);
+            box-shadow: 0 2px 15px rgba(230, 81, 125, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: var(--pink-darker);
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            margin-right: 12px;
+            border-radius: 50%;
+            background: var(--pink-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon img {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-icon {
+            margin-right: 8px;
+            color: var(--pink-dark);
+            font-size: 1.1rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--pink-darker);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--pink-darker);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            color: var(--black);
+            font-size: 1.8rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 180px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -120px;
+            right: -120px;
+            width: 550px;
+            height: 550px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(230, 81, 125, 0.12) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -180px;
+            left: -120px;
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 133, 162, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            color: var(--black);
+        }
+
+        .hero h1 span {
+            color: var(--pink-darker);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--dark-gray);
+            max-width: 600px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 38px;
+            background: var(--pink-darker);
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid var(--pink-darker);
+            cursor: pointer;
+            font-size: 1.15rem;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: var(--shadow);
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--pink-darker);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(230, 81, 125, 0.35);
+        }
+
+        .bouquet-img {
+            width: 480px;
+            height: 480px;
+            border-radius: 22px;
+            object-fit: cover;
+            box-shadow: var(--shadow);
+            border: 8px solid var(--white);
+            transition: var(--transition);
+        }
+
+        .bouquet-img:hover {
+            transform: scale(1.02);
+        }
+
+        /* About Section */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.9rem;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 15px;
+            color: var(--black);
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 110px;
+            height: 4px;
+            background: var(--pink-darker);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 20px auto 0;
+            font-size: 1.15rem;
+        }
+
+        .about-content {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 2.1rem;
+            margin-bottom: 25px;
+            color: var(--pink-darker);
+        }
+
+        .about-text p {
+            margin-bottom: 25px;
+            font-size: 1.15rem;
+            color: var(--dark-gray);
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+            margin-top: 35px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 32px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            border: 1px solid rgba(230, 81, 125, 0.2);
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--pink);
+        }
+
+        .service-icon {
+            width: 75px;
+            height: 75px;
+            background: var(--pink-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 22px;
+            color: var(--pink-darker);
+            font-size: 2rem;
+        }
+
+        .service-card h4 {
+            margin-bottom: 16px;
+            color: var(--black);
+            font-size: 1.4rem;
+        }
+
+        .service-card p {
+            margin-bottom: 0;
+            color: var(--gray);
+            font-size: 1.05rem;
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 28px;
+        }
+
+        .gallery-item {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 320px;
+            position: relative;
+            border: 2px solid var(--white);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(230, 81, 125, 0.3);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.08);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.92);
+            padding: 22px;
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h4 {
+            color: var(--pink-darker);
+            margin-bottom: 6px;
+            font-size: 1.3rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 80px 0;
+        }
+
+        .contact-container {
+            display: flex;
+            gap: 50px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-info h3 {
+            font-size: 2.1rem;
+            margin-bottom: 30px;
+            color: var(--pink-darker);
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 28px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid rgba(230, 81, 125, 0.15);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--pink-light);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 22px;
+            color: var(--pink-darker);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .contact-text h4 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--black);
+        }
+
+        .contact-text p, .contact-text a {
+            color: var(--dark-gray);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.15rem;
+        }
+
+        .contact-text a:hover {
+            color: var(--pink-darker);
+        }
+
+        .social-section {
+            flex: 1;
+            background: var(--white);
+            padding: 38px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(230, 81, 125, 0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .social-section h3 {
+            font-size: 2.1rem;
+            margin-bottom: 30px;
+            color: var(--pink-darker);
+            text-align: center;
+        }
+
+        .social-links-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .social-link-item {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 15px 20px;
+            background: var(--pink-light);
+            border-radius: 14px;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-link-item:hover {
+            background: var(--pink);
+            transform: translateX(5px);
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: var(--pink-darker);
+            font-size: 1.4rem;
+        }
+
+        .social-text h4 {
+            color: var(--black);
+            margin-bottom: 5px;
+            font-size: 1.3rem;
+        }
+
+        .social-text p {
+            color: var(--dark-gray);
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--pink-darker);
+            color: var(--white);
+            padding: 70px 0 40px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 50px;
+        }
+
+        .footer-logo {
+            font-size: 2.3rem;
+            font-weight: 700;
+            margin-bottom: 22px;
+            color: var(--white);
+            font-family: 'Playfair Display', serif;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-logo-icon {
+            width: 45px;
+            height: 45px;
+            margin-right: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-logo-icon img {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+        }
+
+        .footer-about p {
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 28px;
+            max-width: 360px;
+            line-height: 1.75;
+            font-size: 1.05rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 22px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 50%;
+            color: var(--pink-light);
+            font-size: 1.3rem;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .social-links a:hover {
+            background: var(--white);
+            color: var(--pink-darker);
+            transform: translateY(-4px);
+            border-color: var(--white);
+        }
+
+        .footer-links h4 {
+            margin-bottom: 26px;
+            font-size: 1.45rem;
+            color: var(--white);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 16px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            padding-left: 10px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 35px;
+            border-top: 1px solid rgba(255, 255, 255, 0.25);
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 1.05rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content, .about-content, .contact-container {
+                flex-direction: column;
+            }
+            
+            .hero h1 {
+                font-size: 3.1rem;
+            }
+            
+            .bouquet-img {
+                width: 400px;
+                height: 400px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 45px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: rgba(255, 255, 255, 0.95);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 55px;
+                transition: var(--transition);
+                backdrop-filter: blur(12px);
+                border-top: 1px solid rgba(230, 81, 125, 0.25);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 22px 0;
+            }
+            
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2.6rem;
+            }
+            
+            .bouquet-img {
+                width: 340px;
+                height: 340px;
+            }
+            
+            .btn {
+                display: block;
+                width: 100%;
+                margin-bottom: 18px;
+                text-align: center;
+            }
+            
+            .section-title h2 {
+                font-size: 2.4rem;
+            }
+            
+            .social-section {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.1rem;
+            }
+            
+            .bouquet-img {
+                width: 290px;
+                height: 290px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .services {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo, .footer-logo {
+                font-size: 2rem;
+            }
+            
+            .logo-icon, .footer-logo-icon {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .logo-icon img, .footer-logo-icon img {
+                width: 26px;
+                height: 26px;
+            }
+            
+            .contact-detail {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .contact-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .social-link-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .social-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <img src="icon.png" alt="BloomLoops Icon">
+                    </div>
+                    Bloom<span>Loops</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#home"><i class="fas fa-home nav-icon"></i> Home</a></li>
+                    <li><a href="#about"><i class="fas fa-info-circle nav-icon"></i> About</a></li>
+                    <li><a href="#gallery"><i class="fas fa-images nav-icon"></i> Gallery</a></li>
+                    <li><a href="#contact"><i class="fas fa-envelope nav-icon"></i> Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Exquisite Floral Bouquets <span>Handcrafted For You</span></h1>
+                    <p>BloomLoops creates stunning, personalized floral arrangements for every occasion. From romantic gestures to celebratory moments, our bouquets tell your unique story.</p>
+                    <a href="#gallery" class="btn">View Our Work</a>
+                </div>
+                <div class="hero-image">
+                    <!-- Bouquet image -->
+                    <img src="bloom.jpg" alt="Floral Bouquet" class="bouquet-img" onerror="this.src='https://images.unsplash.com/photo-1513258496029-512131f2a72e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Us</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Artistry in Every Petal</h3>
+                    <p>BloomLoops was born from a passion for floral artistry and a desire to create meaningful connections through beautifully crafted bouquets. We believe every arrangement should be as unique as the person receiving it.</p>
+                    <p>Our expert florists carefully select the freshest blooms and design each bouquet with meticulous attention to detail, color harmony, and seasonal availability. Whether you need a romantic gesture, celebratory arrangement, or thoughtful gift, we bring your vision to life.</p>
+                    
+                    <div class="services">
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <h4>Romantic Bouquets</h4>
+                            <p>Express your love with our exquisite arrangements</p>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i class="fas fa-gift"></i>
+                            </div>
+                            <h4>Gift Collections</h4>
+                            <p>Thoughtful bouquets for any special occasion</p>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i class="fas fa-birthday-cake"></i>
+                            </div>
+                            <h4>Celebration Designs</h4>
+                            <p>Vibrant arrangements for life's milestones</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Lovely Work</h2>
+                <p>A showcase of our floral artistry</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="f1.jpg" alt="Elegant Rose Bouquet" class="gallery-img" onerror="this.src='https://images.unsplash.com/photo-1500382016172-72d931e4c2b0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80'">
+                    <div class="gallery-overlay">
+                        <h4>Elegant Lily and Tulips Bouquet</h4>
+                        <p>eautiful blend of lilies and tulips wrapped with love</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="f2.jpg" alt="Spring Garden Bouquet" class="gallery-img" onerror="this.src='https://images.unsplash.com/photo-1519671482749-fd09c866dffb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80'">
+                    <div class="gallery-overlay">
+                        <h4>Pink Daisy Delight</h4>
+                        <p>Soft pink daisies symbolizing joy and purity</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="f3.jpg" alt="Lavender Dream" class="gallery-img" onerror="this.src='https://images.unsplash.com/photo-1500382016260-1188d08d1a72?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80'">
+                    <div class="gallery-overlay">
+                        <h4>Lavender Tulip Charm</h4>
+                        <p>Graceful tulips with a touch of calm elegance</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="f4.jpg" alt="Sunshine Bouquet" class="gallery-img" onerror="this.src='https://images.unsplash.com/photo-1500382016308-791939a8e83f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80'">
+                    <div class="gallery-overlay">
+                        <h4>Festive Floral Tree </h4>
+                        <p>A unique bouquet shaped like a Christmas tree</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="f5.jpg" alt="Bridal Elegance" class="gallery-img" onerror="this.src='https://images.unsplash.com/photo-1513128328808-0a0b7d8e7a3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80'">
+                    <div class="gallery-overlay">
+                        <h4>Blushing Lily Bouquet</h4>
+                        <p>Vibrant pink blooms wrapped in love</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="f6.jpg" alt="Tropical Paradise" class="gallery-img" onerror="this.src='https://images.unsplash.com/photo-1500382016308-791939a8e83f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80'">
+                    <div class="gallery-overlay">
+                        <h4>Rustic Bloom Set</h4>
+                        <p>Earthy tones and handcrafted petals</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Get in touch with us</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Our Studio</h3>
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Address</h4>
+                            <p>Pavia, Iloilo, Philippines</p>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Phone</h4>
+                            <a href="tel:+639123456789">+63 912 345 6789</a>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Email</h4>
+                            <a href="mailto:bloomloops@gmail.com">bloomloops@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Working Hours</h4>
+                            <p>Monday-Friday: 9AM - 6PM<br>Saturday: 10AM - 4PM</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="social-section">
+                    <h3>Connect With Us</h3>
+                    <div class="social-links-contact">
+                        <a href="https://facebook.com/bloomloops" class="social-link-item" target="_blank">
+                            <div class="social-icon">
+                                <i class="fab fa-facebook-f"></i>
+                            </div>
+                            <div class="social-text">
+                                <h4>Facebook</h4>
+                                <p>bloomloops</p>
+                            </div>
+                        </a>
+                        <a href="https://instagram.com/bloomloops_" class="social-link-item" target="_blank">
+                            <div class="social-icon">
+                                <i class="fab fa-instagram"></i>
+                            </div>
+                            <div class="social-text">
+                                <h4>Instagram</h4>
+                                <p>@bloomloops_</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon">
+                            <img src="icon.png" alt="BloomLoops Icon">
+                        </div>
+                        Bloom<span>Loops</span>
+                    </div>
+                    <p>Creating beautiful floral arrangements that bring joy and express emotions for every special moment in your life.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com/bloomloops" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com/bloomloops_" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#gallery">Portfolio</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Romantic Bouquets</a></li>
+                        <li><a href="#">Gift Collections</a></li>
+                        <li><a href="#">Celebration Designs</a></li>
+                        <li><a href="#">Custom Arrangements</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 BloomLoops. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.innerHTML = navLinks.classList.contains('active') ? 
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
